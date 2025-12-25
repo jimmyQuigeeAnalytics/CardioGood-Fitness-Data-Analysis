@@ -1,0 +1,402 @@
+================================================================================
+CARDIOGOOD FITNESS CUSTOMER DATA ANALYSIS
+================================================================================
+
+Loading data...
+
+Dataset Shape: 180 rows × 9 columns
+
+First few rows:
+  Product  Age  Gender  Education MaritalStatus  Usage  Fitness  Income  Miles
+0   TM195   18    Male         14        Single      3        4   29562    112
+1   TM195   19    Male         15        Single      2        3   31836     75
+2   TM195   19  Female         14     Partnered      4        3   30699     66
+3   TM195   19    Male         12        Single      3        3   32973     85
+4   TM195   20    Male         13     Partnered      4        2   35247     47
+
+Summary Statistics:
+       Product         Age Gender  ...     Fitness         Income       Miles
+count      180  180.000000    180  ...  180.000000     180.000000  180.000000
+unique       3         NaN      2  ...         NaN            NaN         NaN
+top      TM195         NaN   Male  ...         NaN            NaN         NaN
+freq        80         NaN    104  ...         NaN            NaN         NaN
+mean       NaN   28.788889    NaN  ...    3.311111   53719.577778  103.194444
+std        NaN    6.943498    NaN  ...    0.958869   16506.684226   51.863605
+min        NaN   18.000000    NaN  ...    1.000000   29562.000000   21.000000
+25%        NaN   24.000000    NaN  ...    3.000000   44058.750000   66.000000
+50%        NaN   26.000000    NaN  ...    3.000000   50596.500000   94.000000
+75%        NaN   33.000000    NaN  ...    4.000000   58668.000000  114.750000
+max        NaN   50.000000    NaN  ...    5.000000  104581.000000  360.000000
+
+[11 rows x 9 columns]
+
+Missing Values:
+Product          0
+Age              0
+Gender           0
+Education        0
+MaritalStatus    0
+Usage            0
+Fitness          0
+Income           0
+Miles            0
+dtype: int64
+
+================================================================================
+QUESTION 1: What are the different types of variables in the data?
+================================================================================
+
+Categorical (Nominal):
+  - Product
+  - Gender
+  - MaritalStatus
+
+Numerical (Discrete):
+  - Age
+  - Education
+  - Usage
+  - Fitness
+
+Numerical (Continuous):
+  - Income
+  - Miles
+
+Detailed Variable Types:
+Product          object
+Age               int64
+Gender           object
+Education         int64
+MaritalStatus    object
+Usage             int64
+Fitness           int64
+Income            int64
+Miles             int64
+dtype: object
+
+================================================================================
+QUESTION 2: What is the distribution of different variables in the data?
+================================================================================
+
+--- Categorical Variables Distribution ---
+
+Product:
+Product
+TM195    80
+TM498    60
+TM798    40
+Name: count, dtype: int64
+Percentage distribution:
+Product
+TM195    44.444444
+TM498    33.333333
+TM798    22.222222
+Name: proportion, dtype: float64
+
+Gender:
+Gender
+Male      104
+Female     76
+Name: count, dtype: int64
+Percentage distribution:
+Gender
+Male      57.777778
+Female    42.222222
+Name: proportion, dtype: float64
+
+MaritalStatus:
+MaritalStatus
+Partnered    107
+Single        73
+Name: count, dtype: int64
+Percentage distribution:
+MaritalStatus
+Partnered    59.444444
+Single       40.555556
+Name: proportion, dtype: float64
+
+--- Numerical Variables Distribution ---
+
+Age:
+  Mean: 28.79
+  Median: 26.00
+  Std Dev: 6.94
+  Min: 18
+  Max: 50
+  Skewness: 0.98
+
+Education:
+  Mean: 15.57
+  Median: 16.00
+  Std Dev: 1.62
+  Min: 12
+  Max: 21
+  Skewness: 0.62
+
+Usage:
+  Mean: 3.46
+  Median: 3.00
+  Std Dev: 1.08
+  Min: 2
+  Max: 7
+  Skewness: 0.74
+
+Fitness:
+  Mean: 3.31
+  Median: 3.00
+  Std Dev: 0.96
+  Min: 1
+  Max: 5
+  Skewness: 0.45
+
+Income:
+  Mean: 53719.58
+  Median: 50596.50
+  Std Dev: 16506.68
+  Min: 29562
+  Max: 104581
+  Skewness: 1.29
+
+Miles:
+  Mean: 103.19
+  Median: 94.00
+  Std Dev: 51.86
+  Min: 21
+  Max: 360
+  Skewness: 1.72
+
+================================================================================
+QUESTION 3: Which product is more popular among males or females?
+================================================================================
+
+Product distribution by Gender (Count):
+Product  TM195  TM498  TM798  All
+Gender                           
+Female      40     29      7   76
+Male        40     31     33  104
+All         80     60     40  180
+
+Product distribution by Gender (Percentage):
+Product  TM195  TM498  TM798
+Gender                      
+Female   52.63  38.16   9.21
+Male     38.46  29.81  31.73
+
+================================================================================
+QUESTION 4: Is the product purchase affected by the marital status?
+================================================================================
+
+Product distribution by Marital Status (Count):
+Product        TM195  TM498  TM798  All
+MaritalStatus                          
+Partnered         48     36     23  107
+Single            32     24     17   73
+All               80     60     40  180
+
+Product distribution by Marital Status (Percentage):
+Product        TM195  TM498  TM798
+MaritalStatus                     
+Partnered      44.86  33.64  21.50
+Single         43.84  32.88  23.29
+
+Chi-square test for Marital Status and Product:
+  Chi-square statistic: 0.0807
+  p-value: 0.9605
+  Degrees of freedom: 2
+  Result: No significant association (p >= 0.05)
+
+================================================================================
+QUESTION 5: Is there a significant correlation among some of the variables?
+================================================================================
+
+Correlation Matrix:
+             Age  Education  Usage  Fitness  Income  Miles
+Age        1.000      0.280  0.015    0.061   0.513  0.037
+Education  0.280      1.000  0.395    0.411   0.626  0.307
+Usage      0.015      0.395  1.000    0.669   0.520  0.759
+Fitness    0.061      0.411  0.669    1.000   0.535  0.786
+Income     0.513      0.626  0.520    0.535   1.000  0.543
+Miles      0.037      0.307  0.759    0.786   0.543  1.000
+
+Strong Correlations (|r| > 0.5):
+  Age - Income: 0.513
+  Education - Income: 0.626
+  Usage - Fitness: 0.669
+  Usage - Income: 0.520
+  Usage - Miles: 0.759
+  Fitness - Income: 0.535
+  Fitness - Miles: 0.786
+  Income - Miles: 0.543
+
+================================================================================
+QUESTION 6: What is the distribution of the average number of miles for each product?
+================================================================================
+
+Miles distribution by Product:
+         count        mean        std   min    25%    50%    75%    max
+Product                                                                
+TM195     80.0   82.787500  28.874102  38.0   66.0   85.0   94.0  188.0
+TM498     60.0   87.933333  33.263135  21.0   64.0   85.0  106.0  212.0
+TM798     40.0  166.900000  60.066544  80.0  120.0  160.0  200.0  360.0
+
+ANOVA test for Miles by Product:
+  F-statistic: 68.2418
+  p-value: 1.0731e-22
+  Result: There are significant differences in miles across products (p < 0.05)
+
+================================================================================
+CUSTOMER PROFILES FOR EACH PRODUCT LINE
+================================================================================
+
+================================================================================
+PRODUCT: TM195
+================================================================================
+Total Customers: 80 (44.4% of total)
+
+Gender Distribution:
+  Male: 40 (50.0%)
+  Female: 40 (50.0%)
+
+Marital Status Distribution:
+  Partnered: 48 (60.0%)
+  Single: 32 (40.0%)
+
+Numerical Characteristics (Mean ± Std Dev):
+  Age:
+    Mean: 28.55
+    Median: 26.00
+    Std Dev: 7.22
+    Range: [18.00, 50.00]
+  Education:
+    Mean: 15.04
+    Median: 16.00
+    Std Dev: 1.22
+    Range: [12.00, 18.00]
+  Usage:
+    Mean: 3.09
+    Median: 3.00
+    Std Dev: 0.78
+    Range: [2.00, 5.00]
+  Fitness:
+    Mean: 2.96
+    Median: 3.00
+    Std Dev: 0.66
+    Range: [1.00, 5.00]
+  Income:
+    Mean: 46418.03
+    Median: 46617.00
+    Std Dev: 9075.78
+    Range: [29562.00, 68220.00]
+  Miles:
+    Mean: 82.79
+    Median: 85.00
+    Std Dev: 28.87
+    Range: [38.00, 188.00]
+
+================================================================================
+PRODUCT: TM498
+================================================================================
+Total Customers: 60 (33.3% of total)
+
+Gender Distribution:
+  Male: 31 (51.7%)
+  Female: 29 (48.3%)
+
+Marital Status Distribution:
+  Partnered: 36 (60.0%)
+  Single: 24 (40.0%)
+
+Numerical Characteristics (Mean ± Std Dev):
+  Age:
+    Mean: 28.90
+    Median: 26.00
+    Std Dev: 6.65
+    Range: [19.00, 48.00]
+  Education:
+    Mean: 15.12
+    Median: 16.00
+    Std Dev: 1.22
+    Range: [12.00, 18.00]
+  Usage:
+    Mean: 3.07
+    Median: 3.00
+    Std Dev: 0.80
+    Range: [2.00, 5.00]
+  Fitness:
+    Mean: 2.90
+    Median: 3.00
+    Std Dev: 0.63
+    Range: [1.00, 4.00]
+  Income:
+    Mean: 48973.65
+    Median: 49459.50
+    Std Dev: 8653.99
+    Range: [31836.00, 67083.00]
+  Miles:
+    Mean: 87.93
+    Median: 85.00
+    Std Dev: 33.26
+    Range: [21.00, 212.00]
+
+================================================================================
+PRODUCT: TM798
+================================================================================
+Total Customers: 40 (22.2% of total)
+
+Gender Distribution:
+  Male: 33 (82.5%)
+  Female: 7 (17.5%)
+
+Marital Status Distribution:
+  Partnered: 23 (57.5%)
+  Single: 17 (42.5%)
+
+Numerical Characteristics (Mean ± Std Dev):
+  Age:
+    Mean: 29.10
+    Median: 27.00
+    Std Dev: 6.97
+    Range: [22.00, 48.00]
+  Education:
+    Mean: 17.32
+    Median: 18.00
+    Std Dev: 1.64
+    Range: [14.00, 21.00]
+  Usage:
+    Mean: 4.78
+    Median: 5.00
+    Std Dev: 0.95
+    Range: [3.00, 7.00]
+  Fitness:
+    Mean: 4.62
+    Median: 5.00
+    Std Dev: 0.67
+    Range: [3.00, 5.00]
+  Income:
+    Mean: 75441.57
+    Median: 76568.50
+    Std Dev: 18505.84
+    Range: [48556.00, 104581.00]
+  Miles:
+    Mean: 166.90
+    Median: 160.00
+    Std Dev: 60.07
+    Range: [80.00, 360.00]
+
+================================================================================
+SUMMARY STATISTICS BY PRODUCT
+================================================================================
+           Age       Education        ...    Income             Miles       
+          mean   std      mean   std  ...      mean       std    mean    std
+Product                               ...                                   
+TM195    28.55  7.22     15.04  1.22  ...  46418.02   9075.78   82.79  28.87
+TM498    28.90  6.65     15.12  1.22  ...  48973.65   8653.99   87.93  33.26
+TM798    29.10  6.97     17.32  1.64  ...  75441.58  18505.84  166.90  60.07
+
+[3 rows x 12 columns]
+
+✓ Summary statistics exported to 'product_summary_statistics.csv'
+✓ Data saved for plotting script
+
+================================================================================
+ANALYSIS COMPLETE!
+================================================================================
